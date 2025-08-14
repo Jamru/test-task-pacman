@@ -1,14 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Score : MonoBehaviour
 {
-    void OnTriggerEnter(Collider other)
+    [SerializeField] private Text scoreText;
+    public static int scoreCount = 0;
+    private void Start()
     {
-        if (other.CompareTag("Player"))
-        {
-            Destroy(gameObject);
-        }
+        scoreCount = 0;
+    }
+    private void Update()
+    {
+        scoreText.text = "—чет: " + scoreCount;
     }
 }
